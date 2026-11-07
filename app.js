@@ -51,7 +51,9 @@ function setFilter(name){
  filter=name;filters.forEach(b=>{const match=b.dataset.filter===name;b.classList.toggle('active',match);b.setAttribute('aria-pressed',String(match))});
  render();
 }
-filters.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
+// Elegir una categoría muestra todos sus productos: limpia la búsqueda (p. ej. el nombre de marca que dejó «Ver productos de esta marca»).
+function selectCategory(name){search.value='';setFilter(name)}
+filters.forEach(b=>b.addEventListener('click',()=>selectCategory(b.dataset.filter)));
 search.addEventListener('input',render);
 function updateProductAdd(){
  if(!activeProduct)return;
@@ -101,7 +103,7 @@ for(const dialog of [pd,bd]){
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 }
 // Shortcuts to relevant category.
-document.querySelectorAll('[data-go-cat]').forEach(a=>a.addEventListener('click',()=>{search.value='';setFilter(a.dataset.goCat)}));
+document.querySelectorAll('[data-go-cat]').forEach(a=>a.addEventListener('click',()=>selectCategory(a.dataset.goCat)));
 // Preserve the original selection > consult via WhatsApp workflow.
 document.querySelectorAll('.bag').forEach(b=>b.addEventListener('click',()=>{renderSelected();drawer.showModal()}));
 document.querySelector('#close').addEventListener('click',()=>drawer.close());
@@ -121,6 +123,15 @@ document.querySelector('#copy').addEventListener('click',async()=>{
  catch{status.textContent='Copia manualmente la consulta:';const area=document.createElement('textarea');area.readOnly=true;area.value=text;area.rows=5;status.append(area);area.select()}
 });
 document.querySelector('#whatsapp').addEventListener('click',function(){this.href='https://wa.me/'+phone+'?text='+encodeURIComponent(consultText())});
+const emailOrder=document.querySelector('#email-order');
+if(emailOrder){
+ emailOrder.addEventListener('click',async function(){
+  const text=consultText(),status=document.querySelector('#copy-status');
+  try{await navigator.clipboard.writeText(text);if(status)status.textContent='Pedido copiado al portapapeles y preparando correo...';}catch{}
+  const subject=encodeURIComponent('Consulta y cotización de pedido | Mondo Italiano');
+  this.href='mailto:administracion@mondoitaliano.com?subject='+subject+'&body='+encodeURIComponent(text);
+ });
+}
 // Progressive animation: supports motion.js without making content inaccessible.
 if('IntersectionObserver' in window){
  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});

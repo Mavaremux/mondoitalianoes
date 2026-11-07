@@ -134,6 +134,8 @@
 .brand-card-action:hover,.brand-card-action:focus-visible{background:#e4e8d9}
 .brand-card-action img,.brand-grid .brand-card img{width:clamp(100px,11vw,145px);height:70px;object-fit:contain;mix-blend-mode:multiply;margin:0}
 .brand-card[data-brand="valoriani"] .brand-card-action img,.brand-card[data-brand="cajas"] .brand-card-action img{height:93px;width:130px}
+.brand-card[data-brand="rodolfi"] .brand-card-action img{height:78px;width:130px}
+.brand-card[data-brand="dante"] .brand-card-action img{height:84px;width:130px;mix-blend-mode:normal}
 .brand-card-action span{font-size:9px;letter-spacing:1.6px;color:#5d675b}
 .brand-card-action strong{font:16px Georgia,serif;letter-spacing:0}
 .brand-card-action small{font-size:10px;color:var(--red);margin-top:3px}
@@ -185,7 +187,7 @@
 .contact-email{display:block!important;font-size:14px!important;line-height:1.6;overflow-wrap:anywhere;margin-top:12px;text-decoration:underline;text-decoration-color:#9da793;text-underline-offset:4px}
 @keyframes info-enter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:1040px){.brand-landing{min-height:0}.brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.brand-grid>.brand-card{min-height:175px}.brand-card-action{min-height:175px}.catalog-tools{flex-wrap:wrap}.search{margin-left:auto}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.brand-landing{padding:60px 6% 65px;min-height:0}.brand-landing h2{font-size:clamp(43px,10vw,65px);letter-spacing:-1.4px}.brand-landing .brand-intro{font-size:13px}.brand-landing .brand-grid{margin-top:30px;grid-template-columns:repeat(2,minmax(0,1fr))}.brand-grid>.brand-card{min-height:165px}.brand-card-action{min-height:165px;padding:13px 5px;gap:7px}.brand-card-action img,.brand-grid .brand-card img{width:104px;height:58px}.brand-card[data-brand="valoriani"] .brand-card-action img,.brand-card[data-brand="cajas"] .brand-card-action img{height:72px;width:105px}.brand-card-action strong{font-size:13px}.brand-card-action small{font-size:9px}.brand-direct{font-size:9px;top:4px;right:4px;padding:5px 6px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.product-card .product-image{height:200px}.product-card h3{font-size:17px}.product-card>p{font-size:11px}.product-more{font-size:10px}.catalog-tools{gap:12px}.catalog-tools>.filters{width:100%}.filters button{font-size:10px;padding:8px 11px}.search{width:100%;margin:0;justify-content:flex-start}.search input{flex:1;width:auto}.info-dialog{padding:22px;max-height:90dvh}.info-dialog-content{grid-template-columns:1fr;gap:13px}.info-picture{min-height:220px;padding:10px}.info-picture img{height:210px;width:80%}.info-body{align-self:auto}.info-dialog h2{font-size:39px;margin:13px 0}.info-dialog .info-description{font-size:13px;line-height:1.8}.info-close{margin:-10px -10px 0 0}.brand-dialog-inner>img{height:100px;max-height:100px}.brand-dialog-inner .info-description{text-align:left}.brand-dialog-actions{gap:12px}.contact-email{font-size:12px!important}}
+@media (max-width:700px){.brand-landing{padding:60px 6% 65px;min-height:0}.brand-landing h2{font-size:clamp(43px,10vw,65px);letter-spacing:-1.4px}.brand-landing .brand-intro{font-size:13px}.brand-landing .brand-grid{margin-top:30px;grid-template-columns:repeat(2,minmax(0,1fr))}.brand-grid>.brand-card{min-height:165px}.brand-card-action{min-height:165px;padding:13px 5px;gap:7px}.brand-card-action img,.brand-grid .brand-card img{width:104px;height:58px}.brand-card[data-brand="valoriani"] .brand-card-action img,.brand-card[data-brand="cajas"] .brand-card-action img{height:72px;width:105px}.brand-card[data-brand="rodolfi"] .brand-card-action img{height:62px;width:104px}.brand-card[data-brand="dante"] .brand-card-action img{height:66px;width:104px}.brand-card-action strong{font-size:13px}.brand-card-action small{font-size:9px}.brand-direct{font-size:9px;top:4px;right:4px;padding:5px 6px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.product-card .product-image{height:200px}.product-card h3{font-size:17px}.product-card>p{font-size:11px}.product-more{font-size:10px}.catalog-tools{gap:12px}.catalog-tools>.filters{width:100%}.filters button{font-size:10px;padding:8px 11px}.search{width:100%;margin:0;justify-content:flex-start}.search input{flex:1;width:auto}.info-dialog{padding:22px;max-height:90dvh}.info-dialog-content{grid-template-columns:1fr;gap:13px}.info-picture{min-height:220px;padding:10px}.info-picture img{height:210px;width:80%}.info-body{align-self:auto}.info-dialog h2{font-size:39px;margin:13px 0}.info-dialog .info-description{font-size:13px;line-height:1.8}.info-close{margin:-10px -10px 0 0}.brand-dialog-inner>img{height:100px;max-height:100px}.brand-dialog-inner .info-description{text-align:left}.brand-dialog-actions{gap:12px}.contact-email{font-size:12px!important}}
 @media (max-width:390px){.brand-landing h2{font-size:40px}.brand-card-action strong{font-size:12px}.product-card .product-image{height:158px}.product-image>.image-open img{width:84%;height:85%}.product-card h3{font-size:15px}}
 [hidden]{display:none!important}
 
@@ -269,6 +271,7 @@
   .hero-card,.hero-card-inner,.brand-grid>.brand-card{animation:none!important;opacity:1!important;transform:none!important;will-change:auto!important}
   .animated-em,.animated-em.heading-in{transition:none!important}
   .craft-photo img{transition:none!important}
+  .salvador-flag-wrap,.salvador-flag-wrap::after{animation:none!important;transform:none!important}
 }
 
 /* Responsive — nuevas secciones */
@@ -287,4 +290,94 @@
   .contact-actions .button{width:100%;justify-content:center}
   .contact-actions .btn-whatsapp{width:100%!important;max-width:28rem!important;justify-content:center!important;padding:16px 24px!important}
   .footer-clasica, .footer-clasica a{gap:8px}
+}
+
+/* Bandera de El Salvador — Una porción de Italia en El Salvador */
+.essence-title-col{
+  display: flex;
+  flex-direction: column;
+}
+.salvador-flag-wrap{
+  margin-top: 26px;
+  max-width: 380px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(38, 59, 44, 0.18);
+  border: 1px solid var(--line);
+  position: relative;
+  background: #fff;
+  animation: flag-wave 6s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+.salvador-flag-wrap::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: flag-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.salvador-flag{
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.salvador-flag-wrap:hover .salvador-flag{
+  transform: scale(1.03);
+}
+@keyframes flag-wave{
+  0%{transform: translateY(0) rotate(0deg)}
+  50%{transform: translateY(-8px) rotate(0.6deg)}
+  100%{transform: translateY(-3px) rotate(-0.4deg)}
+}
+@keyframes flag-shine{
+  0%, 35%{transform: translateX(-100%)}
+  75%, 100%{transform: translateX(100%)}
+}
+
+/* Mi Selección — Botones destacados */
+#drawer{
+  overflow-y: auto;
+}
+.drawer-notice{
+  margin: 22px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+.button-whatsapp{
+  background: #25d366;
+  color: #fff;
+  width: 100%;
+  margin-top: 8px;
+  font-weight: 600;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+  border: 0;
+  transition: transform .25s, background .25s, box-shadow .25s;
+}
+.button-whatsapp:hover{
+  background: #1eb956;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.38);
+}
+.button-email{
+  background: var(--red);
+  color: #fff;
+  width: 100%;
+  margin-top: 10px;
+  font-weight: 600;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(174, 60, 43, 0.28);
+  border: 0;
+  transition: transform .25s, background .25s, box-shadow .25s;
+}
+.button-email:hover{
+  background: #963324;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(174, 60, 43, 0.38);
 }
