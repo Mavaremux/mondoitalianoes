@@ -381,3 +381,23 @@
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(174, 60, 43, 0.38);
 }
+
+
+/* ===== Preloader de entrada (total: 2 s) ===== */
+.preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:var(--cream);color:var(--ink);text-align:center;animation:pl-exit .55s cubic-bezier(.76,0,.24,1) 1.45s forwards}
+.preloader__content{display:flex;flex-direction:column;align-items:center}
+/* La animación va en la propia imagen para que multiply siga fundiendo su fondo blanco */
+.preloader__logo{width:clamp(96px,26vw,132px);height:auto;mix-blend-mode:multiply;animation:pl-logo .6s cubic-bezier(.22,1,.36,1) both}
+.preloader__line{width:min(220px,56vw);height:2px;margin:22px 0;background:var(--red);animation:pl-line .6s cubic-bezier(.22,1,.36,1) .3s both}
+.preloader__text{animation:pl-text .6s cubic-bezier(.22,1,.36,1) .5s both}
+.preloader__name{font-family:'Italiana',Georgia,serif;font-size:clamp(28px,6vw,46px);line-height:1.1;letter-spacing:.1em;padding-left:.1em}
+.preloader__tagline{margin-top:12px;font-size:clamp(9px,2.5vw,11px);font-weight:500;line-height:1.8;letter-spacing:.28em;padding-left:.28em}
+html.is-preloading,html.is-preloading body{overflow:hidden}
+
+@keyframes pl-logo{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes pl-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pl-text{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* visibility:hidden garantiza que no bloquee clics aunque el JS falle */
+@keyframes pl-exit{from{transform:translateY(0)}to{transform:translateY(-100%);visibility:hidden}}
+
+@media (prefers-reduced-motion:reduce){.preloader{display:none}}
