@@ -129,7 +129,7 @@ if(emailOrder){
   const text=consultText(),status=document.querySelector('#copy-status');
   try{await navigator.clipboard.writeText(text);if(status)status.textContent='Pedido copiado al portapapeles y preparando correo...';}catch{}
   const subject=encodeURIComponent('Consulta y cotización de pedido | Mondo Italiano');
-  this.href='mailto:administracion@mondoitaliano.com?subject='+subject+'&body='+encodeURIComponent(text);
+  this.href='mailto:pizzerialaclasica@gmail.com?subject='+subject+'&body='+encodeURIComponent(text);
  });
 }
 // Progressive animation: supports motion.js without making content inaccessible.
